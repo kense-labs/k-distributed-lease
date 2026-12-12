@@ -1,0 +1,8 @@
+{
+  "scope": "单协调者租约状态机，按持有者、代号和消息序号续约，拒绝过期、乱序与重放。需要外部单调时钟，不实现共识或网络。",
+  "domain": "三个节点、持有者、过期与重放组合。",
+  "mutant": [
+    "    if now < l.last || now >= l.until || node != l.owner || epoch != l.epoch || seq <= l.seq { return false; }",
+    "    if now < l.last || now > l.until || node != l.owner || epoch != l.epoch || seq <= l.seq { return false; }"
+  ]
+}
